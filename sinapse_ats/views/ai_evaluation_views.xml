@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Main Action -->
+    <record id="action_ai_resume_evaluation" model="ir.actions.act_window">
+        <field name="name">AI Resume Evaluation</field>
+        <field name="res_model">ai.resume.evaluation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_ai_resume_root"
+              name="AI Resume Evaluation"
+              parent="hr_recruitment.menu_hr_recruitment_root"
+              sequence="50"/>
+
+    <menuitem id="menu_ai_resume_evaluation"
+              name="Evaluation Settings"
+              parent="menu_ai_resume_root"
+              action="action_ai_resume_evaluation"
+              sequence="10"/>
+
+    <!-- List View -->
+    <record id="view_ai_resume_evaluation_list" model="ir.ui.view">
+        <field name="name">ai.resume.evaluation.list</field>
+        <field name="model">ai.resume.evaluation</field>
+        <field name="arch" type="xml">
+            <list string="AI Resume Evaluations">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="state"/>
+                <field name="total_applicants"/>
+                <field name="processed_count"/>
+                <field name="average_score"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_ai_resume_evaluation_form" model="ir.ui.view">
+        <field name="name">ai.resume.evaluation.form</field>
+        <field name="model">ai.resume.evaluation</field>
+        <field name="arch" type="xml">
+            <form string="AI Resume Evaluation">
+                <!-- Header with Statusbar and Buttons -->
+                <header>
+                    <button name="action_run_ai_analysis"
+                            type="object"
+                            string="Start Resume Analysis"
+                            class="oe_highlight"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,running,done,error"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="job_id"/>
+                        </group>
+                        <group>
+                            <field name="acceptance_threshold"/>
+                            <field name="weighted_skills"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Analysis Settings">
+                            <group>
+                                <field name="analysis_criteria"/>
+                            </group>
+                            <group string="Analysis Progress">
+                                <field name="total_applicants" readonly="1"/>
+                                <field name="processed_count" readonly="1"/>
+                                <field name="average_score" readonly="1"/>
+                                <field name="last_error_message" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Received Resumes">
+                            <group>
+                                <field name="applicant_ids" widget="many2many_tags"/>
+                            </group>
+                            <footer>
+                                <button name="open_applicants"
+                                        type="object"
+                                        string="Open Applicants List"
+                                        class="btn-secondary"
+                                        icon="fa-external-link"/>
+                            </footer>
+                        </page>
+
+                        <page string="Analysis Results">
+                            <field name="result_ids">
+                                <list editable="bottom">
+                                    <field name="applicant_id"/>
+                                    <field name="score"/>
+                                    <field name="status"/>
+                                    <field name="ai_feedback"/>
+                                </list>
+                            </field>
+                            <footer>
+                                <button name="open_results"
+                                        type="object"
+                                        string="Open Results"
+                                        class="btn-secondary"
+                                        icon="fa-external-link"/>
+                            </footer>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
