@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+<record id="action_ario_dispatch_logic" model="ir.actions.server">
+    <field name="name">Ario: Call External Webhook</field>
+    <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/>
+    <field name="state">code</field>
+    <field name="code">
+        record.action_ario_dispatch_webhook()
+    </field>
+</record>
+
+        <record id="automation_ario_dispatch_trigger" model="base.automation">
+            <field name="name">Trigger Ario AI on Create</field>
+            <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/>
+            <field name="trigger">on_create</field>
+            <field name="filter_domain">[('team_id.name', '=', 'Ario')]</field>
+            <field name="action_server_ids" eval="[(4, ref('action_ario_dispatch_logic'))]"/>
+        </record>
+
+    </data>
+</odoo>

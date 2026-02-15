@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="helpdesk_team_ario" model="helpdesk.team">
+            <field name="name">Ario</field>
+            <field name="description">AI Dispatcher Team</field>
+            <field name="stage_ids" eval="[(4, ref('helpdesk.stage_new'))]"/>
+        </record>
+    </data>
+</odoo>
